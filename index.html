@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jaydip Parmar – Software Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0612;
+    --bg2: #0e0a1a;
+    --purple: #7c3aed;
+    --purple-light: #a78bfa;
+    --purple-glow: #6d28d9;
+    --accent: #c4b5fd;
+    --text: #e2d9f3;
+    --muted: #8b7aad;
+    --card-bg: rgba(124,58,237,0.08);
+    --card-border: rgba(124,58,237,0.25);
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; overflow-x:hidden; }
+
+  /* cursor – desktop only */
+  .cursor { width:10px; height:10px; background:var(--purple-light); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9999; mix-blend-mode:difference; display:none; }
+  .cursor-ring { width:36px; height:36px; border:1.5px solid var(--purple-light); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9998; transition:all .15s ease; opacity:.5; display:none; }
+  @media(pointer:fine){ body{cursor:none;} .cursor,.cursor-ring{display:block;} }
+
+  /* noise */
+  body::before { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events:none; z-index:0; opacity:.4; }
+
+  /* ─── NAV ─── */
+  nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; align-items:center; justify-content:space-between; padding:1.2rem 3rem; background:rgba(10,6,18,.85); backdrop-filter:blur(20px); border-bottom:1px solid rgba(124,58,237,.12); }
+  .nav-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.3rem; color:var(--accent); letter-spacing:-.5px; z-index:201; }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links a { text-decoration:none; color:var(--muted); font-size:.9rem; font-weight:500; letter-spacing:.5px; transition:color .2s; }
+  .nav-links a:hover { color:var(--accent); }
+
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; z-index:201; background:none; border:none; padding:4px; }
+  .hamburger span { display:block; width:24px; height:2px; background:var(--accent); border-radius:2px; transition:all .3s ease; transform-origin:center; }
+  .hamburger.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2){ opacity:0; transform:scaleX(0); }
+  .hamburger.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu { display:none; position:fixed; inset:0; background:rgba(10,6,18,.97); backdrop-filter:blur(20px); z-index:199; flex-direction:column; align-items:center; justify-content:center; gap:2rem; opacity:0; transform:translateY(-20px); transition:opacity .3s,transform .3s; }
+  .mobile-menu.open { display:flex; opacity:1; transform:translateY(0); }
+  .mobile-menu a { font-family:'Syne',sans-serif; font-size:2rem; font-weight:800; color:var(--text); text-decoration:none; letter-spacing:-1px; transition:color .2s; }
+  .mobile-menu a:hover { color:var(--accent); }
+
+  /* ─── SECTIONS ─── */
+  section { padding:5rem 3rem; position:relative; }
+  .container { max-width:1100px; margin:0 auto; }
+  .section-label { font-size:.75rem; letter-spacing:3px; text-transform:uppercase; color:var(--purple-light); font-weight:600; margin-bottom:.5rem; }
+  .section-title { font-family:'Syne',sans-serif; font-size:clamp(1.8rem,4.5vw,3rem); font-weight:800; color:#fff; letter-spacing:-1px; margin-bottom:.8rem; }
+  .section-divider { width:50px; height:3px; background:linear-gradient(90deg,var(--purple),transparent); border-radius:2px; margin-bottom:2.5rem; }
+
+  /* ─── HERO ─── */
+  #home { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:7rem 3rem 4rem; overflow:hidden; position:relative; }
+  .hero-glow { position:absolute; width:min(600px,100vw); height:min(600px,100vw); background:radial-gradient(circle,rgba(109,40,217,.3) 0%,transparent 70%); top:50%; left:50%; transform:translate(-50%,-50%); pointer-events:none; animation:pulse-glow 4s ease-in-out infinite; }
+  @keyframes pulse-glow { 0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(1);} 50%{opacity:1;transform:translate(-50%,-50%) scale(1.1);} }
+  .hero-content { position:relative; z-index:2; display:flex; flex-direction:column; align-items:flex-start; width:100%; max-width:860px; }
+  .hero-tag { font-size:.78rem; color:var(--muted); letter-spacing:2px; text-transform:uppercase; margin-bottom:.8rem; opacity:0; animation:fadeUp .6s .2s forwards; }
+  .hero-hello { font-size:1rem; color:var(--muted); margin-bottom:.3rem; opacity:0; animation:fadeUp .6s .3s forwards; }
+  .hero-name { font-family:'Syne',sans-serif; font-size:clamp(2.6rem,8vw,6rem); font-weight:800; line-height:1; color:#fff; letter-spacing:-2px; opacity:0; animation:fadeUp .7s .4s forwards; }
+  .hero-sub { font-family:'Syne',sans-serif; font-size:clamp(1.3rem,4vw,3rem); font-weight:700; color:var(--purple-light); margin-top:.2rem; opacity:0; animation:fadeUp .7s .5s forwards; }
+  .typed-wrap { font-family:'Syne',sans-serif; font-size:clamp(1.1rem,3.5vw,2.2rem); font-weight:700; color:#fff; margin-top:1.5rem; opacity:0; animation:fadeUp .7s .6s forwards; }
+  .typed-text { color:var(--accent); }
+  .typed-cursor { display:inline-block; width:3px; height:1.1em; background:var(--accent); margin-left:3px; vertical-align:middle; animation:blink .8s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  .currently-at { margin-top:.5rem; font-size:.9rem; color:var(--muted); opacity:0; animation:fadeUp .7s .8s forwards; }
+  .currently-at span { color:var(--accent); font-weight:600; }
+  .hero-tagline { font-size:clamp(.88rem,2vw,1rem); color:var(--muted); margin-top:1.2rem; max-width:520px; line-height:1.75; opacity:0; animation:fadeUp .7s .7s forwards; }
+  .hero-cta { display:flex; flex-wrap:wrap; gap:.8rem; margin-top:2rem; opacity:0; animation:fadeUp .7s .9s forwards; }
+  .btn-primary { padding:.75rem 1.8rem; background:var(--purple); color:#fff; border:none; border-radius:8px; font-family:'DM Sans',sans-serif; font-size:.9rem; font-weight:500; cursor:pointer; text-decoration:none; transition:background .2s,box-shadow .2s; box-shadow:0 0 24px rgba(124,58,237,.4); white-space:nowrap; }
+  .btn-primary:hover { background:var(--purple-glow); box-shadow:0 0 40px rgba(124,58,237,.7); }
+  .btn-outline { padding:.75rem 1.8rem; background:transparent; color:var(--accent); border:1px solid var(--card-border); border-radius:8px; font-family:'DM Sans',sans-serif; font-size:.9rem; font-weight:500; cursor:pointer; text-decoration:none; transition:border-color .2s,background .2s; white-space:nowrap; }
+  .btn-outline:hover { border-color:var(--purple-light); background:rgba(124,58,237,.1); }
+
+  .orbit-wrap { position:absolute; right:5%; top:50%; transform:translateY(-50%); width:280px; height:280px; opacity:0; animation:fadeUp 1s 1s forwards; }
+  .orbit-circle { position:absolute; inset:0; border:1px solid rgba(124,58,237,.3); border-radius:50%; animation:spin 20s linear infinite; }
+  .orbit-circle:nth-child(2){ inset:28px; border-color:rgba(167,139,250,.2); animation-duration:14s; animation-direction:reverse; }
+  .orbit-circle:nth-child(3){ inset:56px; border-color:rgba(124,58,237,.15); animation-duration:8s; }
+  .orbit-dot { position:absolute; width:8px; height:8px; background:var(--accent); border-radius:50%; top:-4px; left:50%; box-shadow:0 0 10px var(--accent); }
+  .orbit-center { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-size:2.5rem; font-weight:800; color:var(--purple-light); text-shadow:0 0 30px rgba(167,139,250,.8); }
+  @keyframes spin { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+
+  /* ─── ABOUT ─── */
+  #about { background:var(--bg2); }
+  .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; }
+  .about-text p { color:var(--muted); line-height:1.9; font-size:.95rem; margin-bottom:1rem; }
+  .about-text p strong { color:var(--accent); font-weight:600; }
+  .about-stats { display:grid; grid-template-columns:1fr 1fr; gap:1rem; align-content:start; }
+  .stat-card { background:var(--card-bg); border:1px solid var(--card-border); border-radius:12px; padding:1.3rem; transition:border-color .3s,transform .3s; }
+  .stat-card:hover { border-color:var(--purple-light); transform:translateY(-4px); }
+  .stat-num { font-family:'Syne',sans-serif; font-size:2.2rem; font-weight:800; color:var(--accent); line-height:1; }
+  .stat-label { font-size:.82rem; color:var(--muted); margin-top:.3rem; }
+
+  /* ─── EXPERIENCE ─── */
+  .exp-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+  .exp-card { background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:1.8rem; transition:border-color .3s,transform .3s,box-shadow .3s; position:relative; overflow:hidden; }
+  .exp-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--purple),transparent); opacity:0; transition:opacity .3s; }
+  .exp-card:hover { border-color:rgba(124,58,237,.5); transform:translateY(-5px); box-shadow:0 20px 50px rgba(109,40,217,.2); }
+  .exp-card:hover::before { opacity:1; }
+  .exp-company { font-family:'Syne',sans-serif; font-size:1.1rem; font-weight:700; color:#fff; margin-bottom:.25rem; }
+  .exp-role { font-size:.85rem; color:var(--accent); font-weight:600; letter-spacing:.5px; margin-bottom:.25rem; }
+  .exp-period { font-size:.8rem; color:var(--muted); margin-bottom:.8rem; display:flex; align-items:center; gap:.3rem; flex-wrap:wrap; }
+  .exp-period .dot { width:6px; height:6px; background:var(--purple-light); border-radius:50%; flex-shrink:0; }
+  .exp-desc { font-size:.875rem; color:var(--muted); line-height:1.75; }
+  .exp-tags { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1rem; }
+  .tag { font-size:.72rem; padding:.2rem .65rem; background:rgba(124,58,237,.15); border:1px solid rgba(124,58,237,.3); border-radius:20px; color:var(--accent); font-weight:500; }
+
+  /* ─── SKILLS ─── */
+  #skills { background:var(--bg2); }
+  .skills-group { margin-bottom:2.5rem; }
+  .skills-group-title { font-family:'Syne',sans-serif; font-size:.92rem; font-weight:700; color:var(--accent); margin-bottom:1rem; letter-spacing:1px; }
+  .skills-pills { display:flex; flex-wrap:wrap; gap:.6rem; }
+  .skill-pill { padding:.45rem 1rem; background:var(--card-bg); border:1px solid var(--card-border); border-radius:8px; font-size:.85rem; color:var(--text); font-weight:500; transition:all .2s; cursor:default; }
+  .skill-pill:hover { background:rgba(124,58,237,.2); border-color:var(--purple-light); color:#fff; transform:translateY(-2px); }
+
+  /* ─── MARQUEE ─── */
+  .marquee-section { padding:2rem 0; overflow:hidden; border-top:1px solid var(--card-border); border-bottom:1px solid var(--card-border); background:var(--bg2); }
+  .marquee-track { display:flex; white-space:nowrap; animation:marquee 22s linear infinite; }
+  .marquee-item { font-family:'Syne',sans-serif; font-size:.9rem; font-weight:600; color:var(--muted); padding:0 2rem; letter-spacing:1px; }
+  .marquee-item span { color:var(--accent); }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* ─── PROJECTS ─── */
+  .featured-project { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; align-items:center; margin-bottom:4rem; opacity:0; transform:translateY(30px); transition:all .6s ease; }
+  .featured-project.visible { opacity:1; transform:translateY(0); }
+  .featured-project.reverse { direction:rtl; }
+  .featured-project.reverse > * { direction:ltr; }
+  .project-label { font-size:.72rem; color:var(--purple-light); letter-spacing:3px; text-transform:uppercase; font-weight:600; margin-bottom:.4rem; }
+  .project-title { font-family:'Syne',sans-serif; font-size:clamp(1.4rem,3vw,1.9rem); font-weight:800; color:#fff; margin-bottom:.8rem; letter-spacing:-.5px; }
+  .project-desc { font-size:.9rem; color:var(--muted); line-height:1.8; margin-bottom:1.2rem; }
+  .project-tech { display:flex; flex-wrap:wrap; gap:.4rem; }
+  .project-mockup { background:var(--card-bg); border:1px solid var(--card-border); border-radius:14px; padding:1.5rem; aspect-ratio:16/10; display:flex; align-items:center; justify-content:center; overflow:hidden; transition:box-shadow .3s; }
+  .project-mockup:hover { box-shadow:0 0 50px rgba(124,58,237,.2); }
+  .mockup-inner { width:100%; background:rgba(10,6,18,.8); border-radius:8px; padding:1rem; border:1px solid rgba(124,58,237,.2); }
+  .mockup-bar { display:flex; gap:5px; margin-bottom:.8rem; }
+  .mockup-dot { width:7px; height:7px; border-radius:50%; }
+  .mockup-dot:nth-child(1){background:#ff5f57} .mockup-dot:nth-child(2){background:#febc2e} .mockup-dot:nth-child(3){background:#28c840}
+  .mockup-lines { display:flex; flex-direction:column; gap:5px; }
+  .mockup-line { height:7px; background:rgba(124,58,237,.3); border-radius:4px; }
+  .mockup-line.short{width:55%} .mockup-line.medium{width:75%}
+  .mockup-grid-preview { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px; }
+  .mockup-block { height:32px; background:rgba(124,58,237,.15); border-radius:5px; border:1px solid rgba(124,58,237,.2); }
+  .mockup-project-title { font-family:'Syne',sans-serif; font-size:1rem; font-weight:700; color:var(--accent); text-align:center; margin-bottom:.5rem; }
+
+  .projects-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; margin-top:1.5rem; }
+  .proj-card { background:var(--card-bg); border:1px solid var(--card-border); border-radius:14px; padding:1.5rem; transition:all .3s; position:relative; overflow:hidden; }
+  .proj-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--purple),transparent); opacity:0; transition:opacity .3s; }
+  .proj-card:hover { transform:translateY(-5px); border-color:rgba(124,58,237,.5); box-shadow:0 16px 40px rgba(109,40,217,.15); }
+  .proj-card:hover::after { opacity:1; }
+  .proj-num { font-family:'Syne',sans-serif; font-size:1.8rem; font-weight:800; color:rgba(124,58,237,.2); margin-bottom:.6rem; line-height:1; }
+  .proj-name { font-family:'Syne',sans-serif; font-size:1rem; font-weight:700; color:#fff; margin-bottom:.5rem; }
+  .proj-desc { font-size:.82rem; color:var(--muted); line-height:1.7; margin-bottom:.8rem; }
+
+  /* ─── EDUCATION ─── */
+  #education { background:var(--bg2); }
+  .edu-card { max-width:680px; margin:0 auto; background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:2rem; display:flex; gap:1.5rem; align-items:flex-start; transition:all .3s; }
+  .edu-card:hover { border-color:rgba(124,58,237,.5); box-shadow:0 20px 50px rgba(109,40,217,.15); }
+  .edu-icon { width:52px; height:52px; background:rgba(124,58,237,.2); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; flex-shrink:0; border:1px solid var(--card-border); }
+  .edu-degree { font-family:'Syne',sans-serif; font-size:1.15rem; font-weight:700; color:#fff; margin-bottom:.25rem; }
+  .edu-uni { font-size:.88rem; color:var(--accent); font-weight:600; margin-bottom:.25rem; }
+  .edu-meta { font-size:.82rem; color:var(--muted); }
+
+  /* ─── CONTACT ─── */
+  #contact { text-align:center; padding:5rem 2rem; }
+  .contact-inner { max-width:580px; margin:0 auto; }
+  .contact-desc { font-size:.95rem; color:var(--muted); line-height:1.8; margin-bottom:2rem; }
+  .contact-email { display:inline-block; font-family:'Syne',sans-serif; font-size:clamp(1rem,3vw,1.2rem); font-weight:700; color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(167,139,250,.3); padding-bottom:2px; transition:border-color .2s; margin-bottom:2rem; word-break:break-all; }
+  .contact-email:hover { border-color:var(--accent); }
+  .social-links { display:flex; gap:.8rem; justify-content:center; margin-top:1.5rem; flex-wrap:wrap; }
+  .social-link { width:42px; height:42px; background:var(--card-bg); border:1px solid var(--card-border); border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--muted); text-decoration:none; transition:all .2s; }
+  .social-link:hover { background:rgba(124,58,237,.2); border-color:var(--purple-light); color:var(--accent); transform:translateY(-3px); }
+
+  /* ─── FOOTER ─── */
+  footer { text-align:center; padding:1.8rem 2rem; border-top:1px solid var(--card-border); font-size:.82rem; color:var(--muted); }
+  footer span { color:var(--accent); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+  .reveal { opacity:0; transform:translateY(28px); transition:all .65s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  ::-webkit-scrollbar{width:3px} ::-webkit-scrollbar-track{background:var(--bg)} ::-webkit-scrollbar-thumb{background:var(--purple);border-radius:2px}
+
+  /* ══════════════════════════════════
+     RESPONSIVE BREAKPOINTS
+  ══════════════════════════════════ */
+
+  /* Large tablet / small desktop */
+  @media(max-width:1024px){
+    nav { padding:1.1rem 1.5rem; }
+    section { padding:4.5rem 2rem; }
+    #home { padding:7rem 2rem 3rem; }
+    .orbit-wrap { width:220px; height:220px; right:2%; }
+    .exp-grid { grid-template-columns:1fr; }
+    .projects-grid { grid-template-columns:1fr 1fr; }
+  }
+
+  /* Tablet */
+  @media(max-width:768px){
+    nav { padding:1rem 1.2rem; }
+    section { padding:4rem 1.2rem; }
+    #home { padding:6.5rem 1.2rem 3rem; }
+
+    .nav-links { display:none; }
+    .hamburger { display:flex; }
+
+    .orbit-wrap { display:none; }
+
+    .about-grid { grid-template-columns:1fr; gap:2rem; }
+    .exp-grid { grid-template-columns:1fr; }
+
+    .featured-project,
+    .featured-project.reverse { grid-template-columns:1fr; direction:ltr; gap:1.5rem; }
+    .featured-project.reverse > * { direction:ltr; }
+    .project-mockup { aspect-ratio:16/8; }
+
+    .projects-grid { grid-template-columns:1fr 1fr; }
+    .edu-card { flex-direction:column; gap:1rem; }
+  }
+
+  /* Mobile */
+  @media(max-width:480px){
+    nav { padding:.9rem 1rem; }
+    section { padding:3.5rem 1rem; }
+    #home { padding:6rem 1rem 3rem; }
+
+    .hero-name { letter-spacing:-1px; }
+    .hero-cta { flex-direction:column; width:100%; }
+    .btn-primary,.btn-outline { text-align:center; width:100%; padding:.9rem 1rem; }
+
+    .about-stats { gap:.8rem; }
+    .stat-num { font-size:1.8rem; }
+
+    .projects-grid { grid-template-columns:1fr; }
+    .edu-card { padding:1.3rem; }
+    .edu-degree { font-size:1rem; }
+
+    .mobile-menu a { font-size:1.6rem; }
+    .contact-email { font-size:.9rem; }
+    .marquee-item { font-size:.78rem; padding:0 1rem; }
+  }
+
+  /* Very small */
+  @media(max-width:360px){
+    .hero-name { font-size:2.2rem; }
+    .stat-num { font-size:1.6rem; }
+    .about-stats { grid-template-columns:1fr 1fr; }
+    .section-title { font-size:1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">JP</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" class="mobile-link">Home</a>
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#experience" class="mobile-link">Experience</a>
+  <a href="#projects" class="mobile-link">Projects</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Software Developer · Full-Stack</div>
+    <div class="hero-hello">Hello! I Am</div>
+    <h1 class="hero-name">Jaydip Parmar</h1>
+    <div class="hero-sub">A Developer who</div>
+    <div class="typed-wrap">I'm a <span class="typed-text" id="typedText"></span><span class="typed-cursor"></span></div>
+    <div class="currently-at">Currently at <span>Baliosoft Solutions Pvt. Ltd.</span></div>
+    <p class="hero-tagline">A passionate full-stack developer with 3.5+ years of experience building scalable web applications across real estate, e-commerce, travel, enterprise platforms and SaaS-based web applications. I write clean code that solves real problems.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="mailto:jaydipparmar2704@gmail.com" class="btn-outline">Let's Talk</a>
+    </div>
+  </div>
+  <div class="orbit-wrap">
+    <div class="orbit-circle"><div class="orbit-dot"></div></div>
+    <div class="orbit-circle"><div class="orbit-dot"></div></div>
+    <div class="orbit-circle"><div class="orbit-dot"></div></div>
+    <div class="orbit-center">JP</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="section-label">About Me</div>
+        <h2 class="section-title">Crafting Scalable<br/>Web Solutions</h2>
+        <div class="section-divider"></div>
+        <p>I'm <strong>Jaydip Parmar</strong>, a Software Developer based in <strong>Gujarat, India</strong>, specializing in ASP.NET/ASP.NET CORE MVC, C#, and full-stack web development. With 3+ years of professional experience, I've delivered production-ready solutions across multiple industries.</p>
+        <p>I thrive at the intersection of clean architecture and practical problem-solving — building applications that are fast, maintainable, and built to scale. Currently contributing to the <strong>bs one</strong> digital workplace platform at Baliosoft Solutions, deeply integrated with Microsoft 365.</p>
+        <p>When I'm not coding, I'm exploring new technologies and refining my craft to stay ahead in the ever-evolving tech landscape.</p>
+      </div>
+      <div class="about-stats reveal">
+        <div class="stat-card"><div class="stat-num">3.5+</div><div class="stat-label">Years of Experience</div></div>
+        <div class="stat-card"><div class="stat-num">8+</div><div class="stat-label">Projects Delivered</div></div>
+        <div class="stat-card"><div class="stat-num">6</div><div class="stat-label">Industry Domains</div></div>
+        <div class="stat-card"><div class="stat-num">15+</div><div class="stat-label">Technologies Used</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Career</div>
+      <h2 class="section-title">Work Experience</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card reveal">
+        <div class="exp-company">Baliosoft Solutions Pvt. Ltd.</div>
+        <div class="exp-role">Software Developer</div>
+        <div class="exp-period"><span class="dot"></span>March 2025 – Present &nbsp;·&nbsp; Ahmedabad, Gujarat</div>
+        <p class="exp-desc">Working on the <strong style="color:var(--accent)">bs one</strong> digital workplace platform — a modular enterprise suite integrated with Microsoft 365. Developing intelligent modules for workflow automation, time tracking, collaboration, and business communication using ASP.NET Core MVC, SharePoint, Teams, and Azure DevOps.</p>
+        <div class="exp-tags"><span class="tag">ASP.NET Core</span><span class="tag">Microsoft 365</span><span class="tag">Azure DevOps</span><span class="tag">SharePoint</span><span class="tag">C#</span></div>
+      </div>
+      <div class="exp-card reveal">
+        <div class="exp-company">Gatistavam Softech Pvt. Ltd.</div>
+        <div class="exp-role">Software Developer</div>
+        <div class="exp-period"><span class="dot"></span>Sept 2022 – Dec 2024 &nbsp;·&nbsp; Botad, Gujarat</div>
+        <p class="exp-desc">Designed and developed full-stack web applications across real estate, e-commerce, travel, chemicals, and community management. Built RESTful APIs, integrated Google Maps, Firebase, Attom & Crimeometer APIs, wrote data-scraping scripts, and delivered responsive UIs within ASP.NET MVC architecture.</p>
+        <div class="exp-tags"><span class="tag">ASP.NET MVC</span><span class="tag">C#</span><span class="tag">SQL Server</span><span class="tag">Firebase</span><span class="tag">Google Maps API</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Expertise</div>
+      <h2 class="section-title">Skills & Technologies</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="skills-group reveal">
+      <div class="skills-group-title">⚡ Languages & Frameworks</div>
+      <div class="skills-pills">
+        <span class="skill-pill">ASP.NET MVC</span><span class="skill-pill">ASP.NET Core MVC</span><span class="skill-pill">C#</span><span class="skill-pill">LINQ</span><span class="skill-pill">Web API</span><span class="skill-pill">Blazor</span><span class="skill-pill">HTML</span><span class="skill-pill">CHTML</span><span class="skill-pill">Razor</span><span class="skill-pill">CSS</span><span class="skill-pill">JavaScript</span><span class="skill-pill">jQuery</span><span class="skill-pill">Ajax</span><span class="skill-pill">Bootstrap</span><span class="skill-pill">SQL</span>
+      </div>
+    </div>
+    <div class="skills-group reveal">
+      <div class="skills-group-title">🛠 Tools & Technologies</div>
+      <div class="skills-pills">
+        <span class="skill-pill">Visual Studio</span><span class="skill-pill">MS SQL Server</span><span class="skill-pill">Entity Framework</span><span class="skill-pill">ADO.NET</span><span class="skill-pill">Dapper</span><span class="skill-pill">Polly</span><span class="skill-pill">Firebase Firestore</span><span class="skill-pill">Syncfusion</span><span class="skill-pill">Azure DevOps</span><span class="skill-pill">Postman</span><span class="skill-pill">VS Code</span><span class="skill-pill">VisualSVN</span>
+      </div>
+    </div>
+    <div class="skills-group reveal">
+      <div class="skills-group-title">☁️ Microsoft Ecosystem</div>
+      <div class="skills-pills">
+        <span class="skill-pill">Microsoft 365</span><span class="skill-pill">SharePoint</span><span class="skill-pill">Microsoft Teams</span><span class="skill-pill">Azure</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">ASP.NET MVC</span><span class="marquee-item">ASP.NET CORE MVC</span><span class="marquee-item">C# Developer</span><span class="marquee-item">Full-Stack Web</span><span class="marquee-item">SQL Server</span><span class="marquee-item">Microsoft 365</span><span class="marquee-item">Azure DevOps</span><span class="marquee-item">Blazor</span><span class="marquee-item">Firebase</span><span class="marquee-item">REST APIs</span><span class="marquee-item">Entity Framework</span>
+    <span class="marquee-item">ASP.NET MVC</span><span class="marquee-item">ASP.NET CORE MVC</span><span class="marquee-item">C# Developer</span><span class="marquee-item">Full-Stack Web</span><span class="marquee-item">SQL Server</span><span class="marquee-item">Microsoft 365</span><span class="marquee-item">Azure DevOps</span><span class="marquee-item">Blazor</span><span class="marquee-item">Firebase</span><span class="marquee-item">REST APIs</span><span class="marquee-item">Entity Framework</span>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Work</div>
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="featured-project reveal">
+      <div>
+        <div class="project-label">Featured Project</div>
+        <h3 class="project-title">Property Management System</h3>
+        <p class="project-desc">A comprehensive real estate platform connecting buyers and sellers with real-time property valuations, crime rate data, and market insights. Integrated Attom, Crimeometer, and HCAD APIs for property history and analytics. Built Google Maps integration for location display and optimized data-scraping pipelines for accurate listings.</p>
+        <div class="project-tech"><span class="tag">ASP.NET MVC</span><span class="tag">C#</span><span class="tag">SQL Server</span><span class="tag">Google Maps API</span><span class="tag">Entity Framework</span></div>
+      </div>
+      <div class="project-mockup">
+        <div class="mockup-inner">
+          <div class="mockup-project-title">🏠 Property Manager</div>
+          <div class="mockup-bar"><div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div></div>
+          <div class="mockup-lines"><div class="mockup-line"></div><div class="mockup-line short"></div><div class="mockup-line medium"></div></div>
+          <div class="mockup-grid-preview"><div class="mockup-block"></div><div class="mockup-block"></div><div class="mockup-block"></div><div class="mockup-block"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="featured-project reverse reveal">
+      <div>
+        <div class="project-label">Featured Project</div>
+        <h3 class="project-title">Community Management Platform</h3>
+        <p class="project-desc">A feature-rich Blazor-based community portal to manage member profiles, family details, events, and auto-generated reports. Designed an interactive dashboard showing community stats, upcoming events, and birthday highlights with Syncfusion UI components for a seamless experience.</p>
+        <div class="project-tech"><span class="tag">ASP.NET Core</span><span class="tag">Blazor</span><span class="tag">C#</span><span class="tag">Syncfusion</span><span class="tag">EF Core</span></div>
+      </div>
+      <div class="project-mockup">
+        <div class="mockup-inner">
+          <div class="mockup-project-title">👥 Community Hub</div>
+          <div class="mockup-bar"><div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div></div>
+          <div class="mockup-lines"><div class="mockup-line"></div><div class="mockup-line medium"></div><div class="mockup-line short"></div></div>
+          <div class="mockup-grid-preview"><div class="mockup-block"></div><div class="mockup-block"></div><div class="mockup-block"></div><div class="mockup-block"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="projects-grid">
+      <div class="proj-card reveal">
+        <div class="proj-num">03</div>
+        <div class="proj-name">BS One – Tracker</div>
+        <p class="proj-desc">Time management module within Baliosoft's bs one platform. Tracks work time and team productivity, fully integrated with Microsoft 365.</p>
+        <div class="project-tech"><span class="tag">ASP.NET Core</span><span class="tag">Microsoft 365</span></div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-num">04</div>
+        <div class="proj-name">Retailer Bonus System</div>
+        <p class="proj-desc">Rewards platform tracking top-performing retailers by sales points. Firebase push notifications and cloud messaging for real-time winner alerts.</p>
+        <div class="project-tech"><span class="tag">ASP.NET MVC</span><span class="tag">Firebase</span></div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-num">05</div>
+        <div class="proj-name">JD Chemicals ERP</div>
+        <p class="proj-desc">Custom business management tool for a chemical company — inventory, clients, raw materials, and analytics dashboards for operational insights.</p>
+        <div class="project-tech"><span class="tag">ASP.NET MVC</span><span class="tag">SQL Server</span></div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-num">06</div>
+        <div class="proj-name">Peanut Butter E-Commerce</div>
+        <p class="proj-desc">End-to-end e-commerce platform with product listings, blog, testimonials, and dual client/admin interfaces with full CRUD management.</p>
+        <div class="project-tech"><span class="tag">ASP.NET MVC</span><span class="tag">C#</span></div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-num">07</div>
+        <div class="proj-name">Travel Guide Platform</div>
+        <p class="proj-desc">Global activity discovery platform with admin panel, data-scraping scripts for accurate listings, and sorting/search features for travelers.</p>
+        <div class="project-tech"><span class="tag">ASP.NET MVC</span><span class="tag">EF</span></div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-num">08</div>
+        <div class="proj-name">Library Management System</div>
+        <p class="proj-desc">Desktop application to digitize library operations — replacing manual paperwork with computerized records for books, members, and borrowing history.</p>
+        <div class="project-tech"><span class="tag">VB.NET</span><span class="tag">MS SQL Server</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:2.5rem;">
+      <div class="section-label">Academic</div>
+      <h2 class="section-title">Education</h2>
+      <div class="section-divider" style="margin:.5rem auto 0;"></div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <div class="edu-degree">Bachelor of Computer Application (BCA)</div>
+        <div class="edu-uni">MKBU — Maharaja Krishnakumarsinhji Bhavnagar University</div>
+        <!-- <div class="edu-meta">2019 – 2022 &nbsp;·&nbsp; First Class — 64.56%</div> -->
+        <div class="edu-meta">2019 – 2022 &nbsp;·&nbsp; First Class</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Let's Build Something<br/>Together</h2>
+      <div class="section-divider" style="margin:.5rem auto 1.8rem;"></div>
+      <p class="contact-desc">I'm open to new opportunities, freelance projects, or just a good tech conversation. Whether you have a project in mind or want to explore what we could build together — feel free to reach out.</p>
+      <!-- <a href="mailto:jaydipparmar2704@gmail.com" class="contact-email">jaydipparmar2704@gmail.com</a> -->
+      <div class="social-links">
+        <a href="mailto:jaydipparmar2704@gmail.com" class="social-link" title="Email">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,4 12,13 2,4"/></svg>
+        </a>
+        <!-- <a href="https://github.com/" class="social-link" title="GitHub" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a> -->
+        <a href="https://linkedin.com/in/jaydipparmar2704" class="social-link" title="LinkedIn" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="tel:+917048676803" class="social-link" title="Phone">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l1.27-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Jaydip Parmar</span>. All rights reserved.</p>
+</footer>
+
+<script>
+  // Custom cursor – desktop only
+  if (window.matchMedia('(pointer:fine)').matches) {
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove', e => {
+      mx=e.clientX; my=e.clientY;
+      cursor.style.left=mx-5+'px'; cursor.style.top=my-5+'px';
+    });
+    (function loop(){ rx+=(mx-rx)*.12; ry+=(my-ry)*.12; ring.style.left=rx-18+'px'; ring.style.top=ry-18+'px'; requestAnimationFrame(loop); })();
+  }
+
+  // Hamburger
+  const hbg = document.getElementById('hamburger');
+  const mob = document.getElementById('mobileMenu');
+  hbg.addEventListener('click', () => {
+    hbg.classList.toggle('open');
+    mob.classList.toggle('open');
+    document.body.style.overflow = mob.classList.contains('open') ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => {
+    hbg.classList.remove('open'); mob.classList.remove('open'); document.body.style.overflow='';
+  }));
+
+  // Typed
+  const words=['Software Developer','.NET Developer','Full-Stack Engineer','Problem Solver'];
+  let wi=0,ci=0,del=false;
+  const tel=document.getElementById('typedText');
+  function type(){
+    const w=words[wi];
+    if(!del){ tel.textContent=w.substring(0,ci+1); ci++; if(ci===w.length){del=true;setTimeout(type,1600);return;} }
+    else { tel.textContent=w.substring(0,ci-1); ci--; if(ci===0){del=false;wi=(wi+1)%words.length;} }
+    setTimeout(type,del?55:85);
+  }
+  type();
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), {threshold:.08});
+  document.querySelectorAll('.reveal,.featured-project').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
